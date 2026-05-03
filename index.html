@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auth App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-slate-950 via-zinc-950 to-slate-900 text-zinc-100"
+  >
+    <div
+      id="toast"
+      class="fixed top-5 right-5 hidden px-4 py-3 rounded-2xl text-white shadow-2xl transition-opacity duration-300 z-50 border border-zinc-800 font-medium"
+    ></div>
+
+    <div
+      class="relative mx-auto flex min-h-screen w-full max-w-6xl items-center px-6 py-10 sm:px-8 lg:px-12"
+    >
+      <div
+        class="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.16),transparent_45%)]"
+      ></div>
+
+      <div class="mx-auto w-full max-w-3xl space-y-6">
+        <div class="space-y-6">
+          <section
+            id="login-view"
+            class="block rounded-[32px] border border-white/10 bg-slate-950/95 p-8 shadow-2xl ring-1 ring-white/5 sm:p-10"
+          >
+            <div class="mb-8">
+              <p class="text-sm uppercase tracking-[0.25em] text-indigo-300">
+                Login
+              </p>
+              <h2 class="mt-4 text-3xl font-bold text-white">Welcome back</h2>
+              <p class="mt-2 text-sm text-zinc-400">
+                Sign in to access your secure dashboard.
+              </p>
+            </div>
+            <form id="login-form" class="space-y-5">
+              <div>
+                <label
+                  class="mb-2 block text-sm font-medium text-zinc-300"
+                  for="login-username"
+                  >Username</label
+                >
+                <input
+                  type="text"
+                  id="login-username"
+                  required
+                  class="w-full rounded-3xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-white shadow-inner outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
+              <div>
+                <label
+                  class="mb-2 block text-sm font-medium text-zinc-300"
+                  for="login-password"
+                  >Password</label
+                >
+                <input
+                  type="password"
+                  id="login-password"
+                  required
+                  class="w-full rounded-3xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-white shadow-inner outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
+              <button
+                type="submit"
+                id="login-btn"
+                class="w-full rounded-3xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:opacity-95"
+              >
+                Log in
+              </button>
+            </form>
+            <p class="mt-6 text-center text-sm text-zinc-500">
+              Don’t have an account?
+              <a
+                href="#"
+                id="go-to-register"
+                class="font-semibold text-indigo-300 hover:text-indigo-100"
+                >Sign up</a
+              >
+            </p>
+          </section>
+
+          <section
+            id="register-view"
+            class="hidden rounded-[32px] border border-white/10 bg-slate-950/95 p-8 shadow-2xl ring-1 ring-white/5 sm:p-10"
+          >
+            <div class="mb-8">
+              <p class="text-sm uppercase tracking-[0.25em] text-fuchsia-300">
+                Register
+              </p>
+              <h2 class="mt-4 text-3xl font-bold text-white">
+                Create an account
+              </h2>
+              <p class="mt-2 text-sm text-zinc-400">
+                Start your secure membership with a few details.
+              </p>
+            </div>
+            <form id="register-form" class="space-y-5">
+              <div>
+                <label
+                  class="mb-2 block text-sm font-medium text-zinc-300"
+                  for="reg-username"
+                  >Username</label
+                >
+                <input
+                  type="text"
+                  id="reg-username"
+                  required
+                  class="w-full rounded-3xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-white shadow-inner outline-none transition focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20"
+                />
+              </div>
+              <div>
+                <label
+                  class="mb-2 block text-sm font-medium text-zinc-300"
+                  for="reg-email"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="reg-email"
+                  required
+                  class="w-full rounded-3xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-white shadow-inner outline-none transition focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20"
+                />
+              </div>
+              <div>
+                <label
+                  class="mb-2 block text-sm font-medium text-zinc-300"
+                  for="reg-role"
+                  >Role</label
+                >
+                <input
+                  type="text"
+                  id="reg-role"
+                  placeholder="e.g. ADMIN or USER"
+                  required
+                  class="w-full rounded-3xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-white shadow-inner outline-none transition focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20"
+                />
+                <p class="mt-2 text-xs text-zinc-500">
+                  Must be exactly 'ADMIN' or 'USER'.
+                </p>
+              </div>
+              <div>
+                <label
+                  class="mb-2 block text-sm font-medium text-zinc-300"
+                  for="reg-password"
+                  >Password</label
+                >
+                <input
+                  type="password"
+                  id="reg-password"
+                  required
+                  class="w-full rounded-3xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-white shadow-inner outline-none transition focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20"
+                />
+              </div>
+              <button
+                type="submit"
+                id="register-btn"
+                class="w-full rounded-3xl bg-gradient-to-r from-fuchsia-500 to-pink-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/20 transition hover:opacity-95"
+              >
+                Register
+              </button>
+            </form>
+            <p class="mt-6 text-center text-sm text-zinc-500">
+              Already have an account?
+              <a
+                href="#"
+                id="go-to-login"
+                class="font-semibold text-fuchsia-300 hover:text-fuchsia-100"
+                >Log in</a
+              >
+            </p>
+          </section>
+
+          <section
+            id="dashboard-view"
+            class="hidden rounded-[32px] border border-white/10 bg-slate-950/95 p-8 shadow-2xl ring-1 ring-white/5 sm:p-10"
+          >
+            <div class="mb-8 text-center">
+              <p class="text-sm uppercase tracking-[0.25em] text-emerald-300">
+                Dashboard
+              </p>
+              <h2 class="mt-4 text-3xl font-bold text-white">Welcome back</h2>
+              <p class="mt-2 text-sm text-zinc-400">
+                Your profile and session details are shown below.
+              </p>
+            </div>
+            <div
+              id="user-profile"
+              class="rounded-3xl border border-zinc-800 bg-slate-900 p-6 text-left shadow-inner"
+            >
+              <p class="text-sm text-zinc-500 text-center">
+                Loading user data...
+              </p>
+            </div>
+            <button
+              id="logout-btn"
+              class="mt-6 w-full rounded-3xl border border-zinc-800 bg-transparent px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+            >
+              Log Out
+            </button>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
